@@ -12,7 +12,7 @@
 class CSelectDialogTestApp : public CWinApp
 {
 public:
-	CSelectDialogTestApp(){};
+	CSelectDialogTestApp();
 
 // Overrides
 	public:

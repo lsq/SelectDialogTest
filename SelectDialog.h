@@ -27,6 +27,8 @@ public:
 		LPCTSTR lpszFilter = NULL,
 		CWnd* pParentWnd = NULL);
 	virtual ~CSelectDialog();
+	//  添加这一行 
+	virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 	
 protected:
 	virtual void OnInitDone();

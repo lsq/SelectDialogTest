@@ -47,6 +47,17 @@ END_MESSAGE_MAP()
 BOOL CSelectDialogTestDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
+	// 检查当前窗口 DPI
+	typedef UINT(WINAPI* LPFN_GetDpiForWindow)(HWND);
+	auto pGetDpiForWindow = (LPFN_GetDpiForWindow)GetProcAddress(GetModuleHandleW(L"user32.dll"), "GetDpiForWindow");
+
+	if (pGetDpiForWindow)
+	{
+		UINT dpi = pGetDpiForWindow(m_hWnd);
+		CString msg;
+		msg.Format(L"DPI: %u", dpi);
+		//AfxMessageBox(msg); // 125% 应返回 120
+	}
 
 	// Add "About..." menu item to system menu.
 
@@ -94,6 +105,9 @@ void CSelectDialogTestDlg::OnBrowse()
 	CSelectDialog ofd( TRUE, _T("*.*"), NULL,
 		OFN_HIDEREADONLY | OFN_ALLOWMULTISELECT,
 		_T("All files and folders(*.*)|*.*||") );
+	// 确保 m_ofn.lpTemplateName == NULL 且未设 OFN_ENABLETEMPLATE
+	//ASSERT((ofd.m_ofn.Flags & OFN_ENABLETEMPLATE) == 0);
+	//ofd.m_ofn.lpfnHook = OfnHookProc;
 
 	if( ofd.DoModal() != IDOK )
 		return;
